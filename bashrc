@@ -1,5 +1,8 @@
 export EDITOR=vim
 
+# shell
+alias ll="ls -lah"
+
 # node
 alias kn="killall -9 node"
 
