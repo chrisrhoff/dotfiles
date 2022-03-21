@@ -11,6 +11,11 @@ if [ -d "$HOME/.nvm" ]; then
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 fi
 
+# docker / colima
+if [ -d "$HOME/.colima" ]; then
+  export DOCKER_HOST="unix://$HOME/.colima/docker.sock"
+fi
+
 # golang shortcuts
 alias gotest="go test './...'"
 
