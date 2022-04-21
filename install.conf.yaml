@@ -10,6 +10,7 @@
     ~/.bashrc: bashrc
     ~/.vim: vim
     ~/.vimrc: vimrc
+    ~/.commonrc: commonrc
 
 - shell:
   - [git submodule update --init --recursive, Installing submodules]
