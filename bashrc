@@ -1,4 +1,5 @@
 source ~/.commonrc
+source ~/.git-completion
 
 # bash prompt
 __bash_prompt() {

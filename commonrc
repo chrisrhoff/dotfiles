@@ -38,6 +38,10 @@ function gpush() {
   git push origin `git rev-parse --abbrev-ref HEAD`
 }
 
+function gpushf() {
+  git push -f origin `git rev-parse --abbrev-ref HEAD`
+}
+
 # fds stuff
 
 ## ssh
