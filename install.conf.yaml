@@ -1,6 +1,7 @@
 - defaults:
     link:
       relink: true
+      force: true
 
 - clean: ['~']
 
@@ -9,10 +10,6 @@
     ~/.bashrc: bashrc
     ~/.vim: vim
     ~/.vimrc: vimrc
-    ~/.bash_aliases:
-        if: '[ -d "/vscode" ]'
-        path: bashrc
-        force: true
 
 - shell:
   - [git submodule update --init --recursive, Installing submodules]
