@@ -10,3 +10,4 @@ autoload -U colors && colors
 PROMPT='%{$fg[green]%}%n%{$reset_color%} ➜ %{$fg[cyan]%}%~%{$reset_color%} (%{$fg[red]%}${vcs_info_msg_0_}%{$reset_color%}) $ '
 zstyle ':vcs_info:git:*' formats '%b'
 
+bindkey -v
