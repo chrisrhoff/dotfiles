@@ -57,12 +57,16 @@ alias copy_lima_us="lima_us | pbcopy"
 ## mash docker
 function start_mash() {
   docker login docker.artifactory.factset.com
-  docker pull docker.artifactory.factset.com/pubci/mashos:latest
+  docker pull docker.artifactory.factset.com/pubci/mashos:clang12-latest
   docker container run -it --rm  --privileged -u root \
    -v mash_shared:/home/host-shared/ \
    -v mash_storage:/home/mashter \
    --tmpfs /tmp \
    --tmpfs /run \
    -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
-   docker.artifactory.factset.com/pubci/mashos:latest
+   docker.artifactory.factset.com/pubci/mashos:clang12-latest
 }
+
+# pyenv
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"

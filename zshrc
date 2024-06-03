@@ -11,3 +11,7 @@ PROMPT='%{$fg[green]%}%n%{$reset_color%} ➜ %{$fg[cyan]%}%~%{$reset_color%} (%{
 zstyle ':vcs_info:git:*' formats '%b'
 
 bindkey -v
+
+if command -v zoxide > /dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
