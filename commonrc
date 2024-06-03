@@ -22,7 +22,7 @@ export NODE_OPTIONS="--max-old-space-size=4096"
 
 # git aliases
 alias gs="git status"
-alias gcom="git checkout master"
+alias gcom="git checkout main"
 alias gcod="git checkout development"
 alias gco="git checkout"
 function gpull() {
