@@ -24,3 +24,5 @@ __bash_prompt() {
 }
 __bash_prompt
 export PROMPT_DIRTRIM=4
+
+. "$HOME/.local/bin/env"
