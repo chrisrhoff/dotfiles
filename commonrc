@@ -41,37 +41,3 @@ function gpushf() {
 if [ -d "$HOME/.rd" ]; then
   export PATH="$PATH:$HOME/.rd/bin"
 fi
-
-# ephemeral redis for testing
-alias start_redis="docker run --rm --env ALLOW_EMPTY_PASSWORD=yes bitnami/redis:6.2"
-
-# fds stuff
-
-## ssh
-alias fonix="ssh unixscrna01.factset.com -oHostKeyAlgorithms=+ssh-rsa -a -x -t screen -dRR -U -O"
-
-## lima
-alias lima_us="ssh fx-devel.factset.com -a -x -t \"/home/fds/svc_lima/bin/lima_token ccasola fds | /home/fds/svc_lima/bin/morph_token fds_demo_us 406427 dev\""
-alias copy_lima_us="lima_us | pbcopy"
-
-## mash docker
-function start_mash() {
-  docker login docker.artifactory.factset.com
-  docker pull docker.artifactory.factset.com/pubci/mashos:clang12-latest
-  docker container run -it --rm  --privileged -u root \
-   -v mash_shared:/home/host-shared/ \
-   -v mash_storage:/home/mashter \
-   --tmpfs /tmp \
-   --tmpfs /run \
-   -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
-   docker.artifactory.factset.com/pubci/mashos:clang12-latest
-}
-
-## go
-export GOPROXY="https://artifactory.factset.com/artifactory/api/go/go,https://artifactory.factset.com/artifactory/api/go/go-proxy-factset-github,direct"
-
-# pyenv
-if [ -n "$PYENV_ROOT" ] && [ -d $PYENV_ROOT/bin ]; then
-  export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init -)"
-fi
